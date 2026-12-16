@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wildflowers Daily</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #fdf6f8;
+    }
+    #stage {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-size: cover;
+      background-position: center;
+      background-color: #fdf6f8;
+    }
+    #panel {
+      width: 100%;
+      max-width: 460px;
+      padding: 40px 28px 32px;
+      border-radius: 28px;
+      text-align: center;
+      background: rgba(255, 250, 252, 0.82);
+      color: #4a3540;
+      box-shadow: 0 14px 36px rgba(120, 70, 90, 0.18);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .label {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-bottom: 22px;
+    }
+    #verse {
+      font-size: clamp(1.25rem, 5.2vw, 1.6rem);
+      line-height: 1.55;
+      margin: 0 0 22px;
+    }
+    #ref {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin: 0;
+    }
+    #badge {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <section id="panel">
+      <div class="label">Wildflowers Daily</div>
+      <p id="verse"></p>
+      <p id="ref"></p>
+      <div id="badge"></div>
+    </section>
+  </main>
+  <script src="days.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
