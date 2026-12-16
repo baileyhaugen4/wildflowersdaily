@@ -42,6 +42,9 @@ if (typeof document !== "undefined") {
     stage.style.backgroundImage = img + "linear-gradient(160deg, " + fade[0] + ", " + fade[1] + ")";
     panel.style.background = e.panel;
     panel.style.color = e.color;
+    panel.classList.toggle("gold", e.frame === "gold");
+    panel.classList.toggle("pink", e.frame === "pink");
+    document.getElementById("label").textContent = e.label || "Wildflowers Daily";
     verse.textContent = "“" + e.text + "”";
     ref.textContent = "— " + e.ref + " —";
     badge.textContent = "Day " + result.day + " of 365";
