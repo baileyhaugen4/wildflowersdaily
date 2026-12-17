@@ -59,8 +59,12 @@ function renderMarks(m) {
 if (typeof document !== "undefined") {
   // Test any date by adding ?date=2027-01-03 to the address (and &hour=20 for the greeting)
   const qs = new URLSearchParams(location.search);
+  const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
   const override = qs.get("date");
-  const today = /^\d{4}-\d{2}-\d{2}$/.test(override || "") ? override : localToday();
+  const realToday = isDate(override) ? override : localToday();
+  // Looking back at an earlier day (?day=YYYY-MM-DD). Future days stay hidden.
+  const asked = qs.get("day");
+  const today = isDate(asked) && asked >= START_DATE && asked < realToday ? asked : realToday;
   const hour = qs.has("hour") ? Number(qs.get("hour")) : new Date().getHours();
   const result = pickDay(today, START_DATE, DAYS);
 
@@ -104,6 +108,29 @@ if (typeof document !== "undefined") {
       audio.addEventListener("play", () => { btn.innerHTML = "&#10074;&#10074; Pause"; });
       audio.addEventListener("pause", () => { btn.innerHTML = "&#9654; A message from Bear"; });
       audio.addEventListener("ended", () => { btn.innerHTML = "&#9654; Play again"; });
+    }
+    // Previous / next buttons: back as far as Day 1, forward only up to today
+    const shift = (dateStr, n) => {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const t = new Date(Date.UTC(y, m - 1, d + n));
+      return t.toISOString().slice(0, 10);
+    };
+    const link = (dateStr) => {
+      const p = new URLSearchParams();
+      if (isDate(override)) p.set("date", override);
+      if (dateStr !== realToday) p.set("day", dateStr);
+      const q = p.toString();
+      return location.pathname + (q ? "?" + q : "");
+    };
+    const prevDay = shift(today, -1), nextDay = shift(today, 1);
+    if (prevDay >= START_DATE) {
+      $("prev").href = link(prevDay);
+      $("prev").innerHTML = today === realToday ? "&larr; Yesterday" : "&larr; Previous";
+      $("prev").classList.remove("hide");
+    }
+    if (nextDay <= realToday) {
+      $("next").href = link(nextDay); $("next").classList.remove("hide");
+      $("backToday").href = link(realToday); $("backToday").classList.remove("hide");
     }
   } else if (result.state === "before") {
     verse.textContent = "Your first verse arrives January 1.";
