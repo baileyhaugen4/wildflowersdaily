@@ -331,9 +331,10 @@ const DAYS = [
   },
   // Day 32 - Mon Feb 1
   {
-    text: "The LORD hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.",
-    ref: "Jeremiah 31:3",
-    marked: "The LORD hath appeared of old unto me, saying, Yea, ==I have loved thee with an everlasting love==: therefore with ((lovingkindness)) have I drawn thee.",
+    voice: "voice/february.m4a",
+    text: "We love him, because he first loved us.",
+    ref: "1 John 4:19",
+    marked: "We love him, because ++he first loved us++.",
     bg: "bg_03.jpg",
     color: "#2d4350",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -341,9 +342,9 @@ const DAYS = [
   },
   // Day 33 - Tue Feb 2
   {
-    text: "We love him, because he first loved us.",
-    ref: "1 John 4:19",
-    marked: "We love him, because ++he first loved us++.",
+    text: "The LORD hath appeared of old unto me, saying, Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.",
+    ref: "Jeremiah 31:3",
+    marked: "The LORD hath appeared of old unto me, saying, Yea, ==I have loved thee with an everlasting love==: therefore with ((lovingkindness)) have I drawn thee.",
     bg: "bg_04.jpg",
     color: "#41335a",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -611,9 +612,10 @@ const DAYS = [
   },
   // Day 60 - Mon Mar 1
   {
-    text: "The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose.",
-    ref: "Isaiah 35:1",
-    marked: "The wilderness and the solitary place shall be glad for them; and the ((desert)) shall rejoice, and ==blossom as the rose==.",
+    voice: "voice/march.m4a",
+    text: "Create in me a clean heart, O God; and renew a right spirit within me.",
+    ref: "Psalm 51:10",
+    marked: "[[Create in me a clean heart, O God]]; and ((renew)) a right spirit within me.",
     bg: "bg_02.jpg",
     color: "#4a3540",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -631,9 +633,9 @@ const DAYS = [
   },
   // Day 62 - Wed Mar 3
   {
-    text: "Create in me a clean heart, O God; and renew a right spirit within me.",
-    ref: "Psalm 51:10",
-    marked: "[[Create in me a clean heart, O God]]; and ((renew)) a right spirit within me.",
+    text: "The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose.",
+    ref: "Isaiah 35:1",
+    marked: "The wilderness and the solitary place shall be glad for them; and the ((desert)) shall rejoice, and ==blossom as the rose==.",
     bg: "bg_04.jpg",
     color: "#41335a",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -925,9 +927,10 @@ const DAYS = [
   },
   // Day 91 - Thu Apr 1
   {
-    text: "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.",
-    ref: "Psalm 42:11",
-    marked: "~~Why art thou cast down, O my soul~~? and why art thou disquieted within me? [[hope thou in God]]: for ==I shall yet praise him==, who is the health of my countenance, and my God.",
+    voice: "voice/april.m4a",
+    text: "Behold, God is my salvation; I will trust, and not be afraid: for the LORD JEHOVAH is my strength and my song; he also is become my salvation.",
+    ref: "Isaiah 12:2",
+    marked: "Behold, ==God is my salvation==; __I will trust, and not be afraid__: for the LORD JEHOVAH is ((my strength and my song)); he also is become my salvation.",
     bg: "bg_03.jpg",
     color: "#2d4350",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -1175,9 +1178,9 @@ const DAYS = [
   },
   // Day 116 - Mon Apr 26
   {
-    text: "Behold, God is my salvation; I will trust, and not be afraid: for the LORD JEHOVAH is my strength and my song; he also is become my salvation.",
-    ref: "Isaiah 12:2",
-    marked: "Behold, ==God is my salvation==; __I will trust, and not be afraid__: for the LORD JEHOVAH is ((my strength and my song)); he also is become my salvation.",
+    text: "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.",
+    ref: "Psalm 42:11",
+    marked: "~~Why art thou cast down, O my soul~~? and why art thou disquieted within me? [[hope thou in God]]: for ==I shall yet praise him==, who is the health of my countenance, and my God.",
     bg: "bg_28.jpg",
     color: "#2d4350",
     panel: "rgba(255, 252, 250, 0.9)",
@@ -1225,9 +1228,10 @@ const DAYS = [
   },
   // Day 121 - Sat May 1
   {
-    text: "The LORD hath done great things for us; whereof we are glad.",
-    ref: "Psalm 126:3",
-    marked: "==The LORD hath done great things for us==; whereof we are glad.",
+    voice: "voice/may.m4a",
+    text: "Make a joyful noise unto the LORD, all the earth: make a loud noise, and rejoice, and sing praise.",
+    ref: "Psalm 98:4",
+    marked: "[[Make a joyful noise unto the LORD]], all the earth: make a loud noise, and ((rejoice)), and sing praise.",
     bg: "bg_05.jpg",
     color: "#2d4350",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -1235,9 +1239,9 @@ const DAYS = [
   },
   // Day 122 - Sun May 2
   {
-    text: "Make a joyful noise unto the LORD, all the earth: make a loud noise, and rejoice, and sing praise.",
-    ref: "Psalm 98:4",
-    marked: "[[Make a joyful noise unto the LORD]], all the earth: make a loud noise, and ((rejoice)), and sing praise.",
+    text: "The LORD hath done great things for us; whereof we are glad.",
+    ref: "Psalm 126:3",
+    marked: "==The LORD hath done great things for us==; whereof we are glad.",
     bg: "bg_06.jpg",
     color: "#4a3540",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -1540,6 +1544,7 @@ const DAYS = [
   },
   // Day 152 - Tue Jun 1
   {
+    voice: "voice/june.m4a",
     text: "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",
     ref: "John 14:27",
     marked: "==Peace I leave with you, my peace I give unto you==: ((not as the world giveth)), give I unto you. ~~Let not your heart be troubled, neither let it be afraid~~.",
@@ -1840,6 +1845,7 @@ const DAYS = [
   },
   // Day 182 - Thu Jul 1
   {
+    voice: "voice/july.m4a",
     text: "I can do all things through Christ which strengtheneth me.",
     ref: "Philippians 4:13",
     marked: "++I can do all things through Christ++{*} which strengtheneth me.",
@@ -2154,9 +2160,10 @@ const DAYS = [
   },
   // Day 213 - Sun Aug 1
   {
-    text: "Some trust in chariots, and some in horses: but we will remember the name of the LORD our God.",
-    ref: "Psalm 20:7",
-    marked: "~~Some trust in chariots~~, and some in horses: but ++we will remember the name of the LORD our God++.",
+    voice: "voice/august.m4a",
+    text: "for he hath said, I will never leave thee, nor forsake thee.",
+    ref: "Hebrews 13:5b",
+    marked: "for he hath said, ==I will never leave thee, nor forsake thee=={*}.",
     bg: "bg_10.jpg",
     color: "#41335a",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -2254,9 +2261,9 @@ const DAYS = [
   },
   // Day 223 - Wed Aug 11
   {
-    text: "for he hath said, I will never leave thee, nor forsake thee.",
-    ref: "Hebrews 13:5b",
-    marked: "for he hath said, ==I will never leave thee, nor forsake thee=={*}.",
+    text: "Some trust in chariots, and some in horses: but we will remember the name of the LORD our God.",
+    ref: "Psalm 20:7",
+    marked: "~~Some trust in chariots~~, and some in horses: but ++we will remember the name of the LORD our God++.",
     bg: "bg_20.jpg",
     color: "#4a3540",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -2467,9 +2474,10 @@ const DAYS = [
   },
   // Day 244 - Wed Sep 1
   {
-    text: "For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding.",
-    ref: "Proverbs 2:6",
-    marked: "For ++the LORD giveth wisdom++: out of his mouth cometh ((knowledge and understanding)).",
+    voice: "voice/september.m4a",
+    text: "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.",
+    ref: "James 1:5",
+    marked: "If any of you lack wisdom, [[let him ask of God]], that giveth to all men liberally, and upbraideth not; and ==it shall be given him==.",
     bg: "bg_12.jpg",
     color: "#4a3540",
     panel: "rgba(255, 252, 250, 0.9)",
@@ -2477,9 +2485,9 @@ const DAYS = [
   },
   // Day 245 - Thu Sep 2
   {
-    text: "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.",
-    ref: "James 1:5",
-    marked: "If any of you lack wisdom, [[let him ask of God]], that giveth to all men liberally, and upbraideth not; and ==it shall be given him==.",
+    text: "For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding.",
+    ref: "Proverbs 2:6",
+    marked: "For ++the LORD giveth wisdom++: out of his mouth cometh ((knowledge and understanding)).",
     bg: "bg_13.jpg",
     color: "#5a2a33",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -2769,6 +2777,7 @@ const DAYS = [
   },
   // Day 274 - Fri Oct 1
   {
+    voice: "voice/october.m4a",
     text: "For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.",
     ref: "Ephesians 2:8-9",
     marked: "For ++by grace are ye saved through faith++; and that not of yourselves: ==it is the gift of God==: Not of works, ~~lest any man should boast~~.",
@@ -3079,6 +3088,7 @@ const DAYS = [
   },
   // Day 305 - Mon Nov 1
   {
+    voice: "voice/november.m4a",
     text: "It is a good thing to give thanks unto the LORD, and to sing praises unto thy name, O most High.",
     ref: "Psalm 92:1",
     marked: "It is ((a good thing)) [[to give thanks unto the LORD]], and to sing praises unto thy name, O most High.",
@@ -3381,9 +3391,10 @@ const DAYS = [
   },
   // Day 335 - Wed Dec 1
   {
-    text: "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined.",
-    ref: "Isaiah 9:2",
-    marked: "~~The people that walked in darkness~~ ==have seen a great light==: they that dwell in the land of the shadow of death, upon them hath the light shined.",
+    voice: "voice/december.m4a",
+    text: "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.",
+    ref: "Matthew 1:23",
+    marked: "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name ((Emmanuel)), which being interpreted is, ++God with us++{*}.",
     bg: "bg_17.jpg",
     color: "#4a3540",
     panel: "rgba(255, 252, 250, 0.82)",
@@ -3451,9 +3462,9 @@ const DAYS = [
   },
   // Day 342 - Wed Dec 8
   {
-    text: "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.",
-    ref: "Matthew 1:23",
-    marked: "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name ((Emmanuel)), which being interpreted is, ++God with us++{*}.",
+    text: "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined.",
+    ref: "Isaiah 9:2",
+    marked: "~~The people that walked in darkness~~ ==have seen a great light==: they that dwell in the land of the shadow of death, upon them hath the light shined.",
     bg: "bg_24.jpg",
     color: "#41335a",
     panel: "rgba(255, 252, 250, 0.82)",
