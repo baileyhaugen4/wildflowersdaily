@@ -23,17 +23,55 @@ function pickDay(todayStr, startStr, days) {
   return { state: "verse", day: n, entry };
 }
 
+function greetingFor(hour) {
+  if (hour >= 4 && hour < 12) return "Good morning, Mom";
+  if (hour >= 12 && hour < 17) return "Good afternoon, Mom";
+  if (hour >= 17 && hour < 22) return "Good evening, Mom";
+  return "Good night, Mom";
+}
+
+// Bible marking. In days.js, "marked" holds the verse with marks:
+//   ==highlight==   __underline__   ++double underline++   ~~wavy~~
+//   ((circle))   [[box]]   <<brackets>>   {*} star   {{handwritten note}}
+const MARKS = [
+  [/==(.+?)==/g, "mk-hl"], [/__(.+?)__/g, "mk-u"], [/\+\+(.+?)\+\+/g, "mk-uu"],
+  [/~~(.+?)~~/g, "mk-w"], [/\(\((.+?)\)\)/g, "mk-c"], [/\[\[(.+?)\]\]/g, "mk-b"],
+  [/<<(.+?)>>/g, "mk-br"],
+];
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function stripMarks(m) {
+  let t = m.replace(/\{\{.*?\}\}/g, "").replace(/\{\*\}/g, "");
+  for (const [re] of MARKS) t = t.replace(re, "$1");
+  return t;
+}
+function renderMarks(m) {
+  const notes = [];
+  let t = m.replace(/\{\{(.*?)\}\}/g, (_, n) => { notes.push(n); return ""; });
+  t = t.replace(/<</g, "\u0001").replace(/>>/g, "\u0002");
+  t = escapeHtml(t).replace(/\u0001/g, "<<").replace(/\u0002/g, ">>");
+  t = t.replace(/\{\*\}/g, '<span class="mk-star">&#10033;</span>');
+  for (const [re, cls] of MARKS) t = t.replace(re, '<span class="' + cls + '">$1</span>');
+  return { html: t, notes };
+}
+
 if (typeof document !== "undefined") {
-  // Test any date by adding ?date=2027-01-03 to the address
-  const override = new URLSearchParams(location.search).get("date");
+  // Test any date by adding ?date=2027-01-03 to the address (and &hour=20 for the greeting)
+  const qs = new URLSearchParams(location.search);
+  const override = qs.get("date");
   const today = /^\d{4}-\d{2}-\d{2}$/.test(override || "") ? override : localToday();
+  const hour = qs.has("hour") ? Number(qs.get("hour")) : new Date().getHours();
   const result = pickDay(today, START_DATE, DAYS);
 
-  const stage = document.getElementById("stage");
-  const panel = document.getElementById("panel");
-  const verse = document.getElementById("verse");
-  const ref = document.getElementById("ref");
-  const badge = document.getElementById("badge");
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage"), panel = $("panel"), verse = $("verse"), ref = $("ref"), badge = $("badge");
+  $("greeting").textContent = greetingFor(hour);
+
+  // Marking guide: tap the "i" to open or close it, tap anywhere else to close
+  const guide = $("guide");
+  $("guideBtn").addEventListener("click", (ev) => { ev.stopPropagation(); guide.classList.toggle("open"); });
+  document.addEventListener("click", (ev) => { if (!guide.contains(ev.target)) guide.classList.remove("open"); });
 
   if (result.state === "verse") {
     const e = result.entry;
@@ -44,20 +82,38 @@ if (typeof document !== "undefined") {
     panel.style.color = e.color;
     panel.classList.toggle("gold", e.frame === "gold");
     panel.classList.toggle("pink", e.frame === "pink");
-    document.getElementById("label").textContent = e.label || "Wildflowers Daily";
-    verse.textContent = "“" + e.text + "”";
-    ref.textContent = "— " + e.ref + " —";
+    panel.classList.toggle("purple", e.frame === "purple");
+    $("label").textContent = e.label || "";
+
+    if (e.marked && stripMarks(e.marked) === e.text) {
+      const r = renderMarks(e.marked);
+      verse.innerHTML = "&ldquo;" + r.html + "&rdquo;" +
+        r.notes.map((n) => '<span class="mk-note hand">' + escapeHtml(n) + "</span>").join("");
+    } else {
+      verse.textContent = "\u201C" + e.text + "\u201D"; // marks missing or don't match the verse: show it plain
+    }
+    ref.textContent = "\u2014 " + e.ref + " \u2014";
     badge.textContent = "Day " + result.day + " of 365";
-    document.title = "Wildflowers Daily – " + e.ref;
+    document.title = "Wildflowers Daily \u2013 " + e.ref;
+
+    if (e.voice) {
+      const btn = $("voice"), audio = $("voiceAudio");
+      audio.src = e.voice;
+      btn.classList.add("show");
+      btn.addEventListener("click", () => { audio.paused ? audio.play() : audio.pause(); });
+      audio.addEventListener("play", () => { btn.innerHTML = "&#10074;&#10074; Pause"; });
+      audio.addEventListener("pause", () => { btn.innerHTML = "&#9654; A message from Bear"; });
+      audio.addEventListener("ended", () => { btn.innerHTML = "&#9654; Play again"; });
+    }
   } else if (result.state === "before") {
     verse.textContent = "Your first verse arrives January 1.";
     ref.textContent = "";
     badge.textContent = "";
   } else {
-    verse.textContent = "Today’s verse is on its way. Check back soon.";
+    verse.textContent = "Today\u2019s verse is on its way. Check back soon.";
     ref.textContent = "";
     badge.textContent = "";
   }
 } else {
-  module.exports = { dayNumber, pickDay };
+  module.exports = { dayNumber, pickDay, stripMarks, renderMarks, greetingFor };
 }
