@@ -188,9 +188,9 @@
     #guide { position: absolute; top: 14px; right: 16px; z-index: 5; }
     #guide .tool { flex: none; opacity: 0.55; }
     #tools { justify-content: center; gap: 44px; }
-    #tools .tool { flex: none; width: 56px; opacity: 0.35; }
+    #tools .tool { flex: none; width: 56px; opacity: 0.55; }
     #tools .tool:hover, #tools .tool:active { opacity: 0.8; }
-    #tools .ic { border: none; background: none; width: 30px; height: 30px; font-size: 1.05rem; }
+    #tools .ic { border: none; background: none; width: 36px; height: 36px; font-size: 1.35rem; font-weight: bold; }
     #tools #heart.on { opacity: 0.9; }
     #tools.bare .tl { display: none; }
     #guide.open #guideBtn { opacity: 1; }
@@ -254,9 +254,9 @@
       <div class="hand" id="love">Love, Bear</div>
       <a id="keep" href="keepsake.html">&#8595; Your year keepsake</a>
       <div id="tools">
-        <a id="prev" href="#" class="tool off" aria-label="Previous day"><span class="ic">&larr;</span></a>
+        <a id="prev" href="#" class="tool off" aria-label="Previous day"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
         <button id="heart" type="button" class="tool" aria-label="Save this verse"><span class="ic">&#9825;</span></button>
-        <a id="next" href="#" class="tool off" aria-label="Next day"><span class="ic">&rarr;</span></a>
+        <a id="next" href="#" class="tool off" aria-label="Next day"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
     </section>
   </main>
