@@ -88,13 +88,15 @@ if (typeof document !== "undefined" && document.getElementById("stage")) {
     panel.classList.toggle("pink", e.frame === "pink");
     panel.classList.toggle("purple", e.frame === "purple");
     $("label").textContent = e.label || "";
+    if (e.butterflies && typeof startButterflies === "function") startButterflies();
 
     if (e.marked && stripMarks(e.marked) === e.text) {
       const r = renderMarks(e.marked);
-      verse.innerHTML = "&ldquo;" + r.html + "&rdquo;" +
+      const q = /[\u201C\u201D]/.test(e.text) ? ["", ""] : ["&ldquo;", "&rdquo;"];
+      verse.innerHTML = q[0] + r.html + q[1] +
         r.notes.map((n) => '<span class="mk-note hand">' + escapeHtml(n) + "</span>").join("");
     } else {
-      verse.textContent = "\u201C" + e.text + "\u201D"; // marks missing or don't match the verse: show it plain
+      verse.textContent = /[\u201C\u201D]/.test(e.text) ? e.text : "\u201C" + e.text + "\u201D"; // marks missing or don't match: show it plain
     }
     ref.textContent = "\u2014 " + e.ref + " \u2014";
     if (result.day === DAYS.length) $("keep").classList.add("show"); // last day: offer the keepsake
