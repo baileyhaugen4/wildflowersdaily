@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wildflowers Daily 2027</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <style>
+    @page { size: letter; margin: 0.35in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #3f3a3d; background: #faf7f2; }
+    .bar { max-width: 760px; margin: 0 auto; padding: 22px 18px 10px; text-align: center; }
+    .bar h1 { font-size: 1.6rem; margin: 0 0 6px; }
+    .bar p { margin: 6px 0; line-height: 1.45; }
+    .bar .btn { display: inline-block; margin: 12px 6px 4px; padding: 11px 20px; border-radius: 999px; border: 1.5px solid #3f5a3a;
+      background: #3f5a3a; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; }
+    .bar .btn.ghost { background: transparent; color: #3f5a3a; }
+    .bar .how { font-size: 0.9rem; color: #6b665f; }
+    .wait { max-width: 520px; margin: 18vh auto; text-align: center; font-size: 1.2rem; padding: 0 20px; }
+    h2.sect { text-align: center; font-size: 15pt; letter-spacing: .12em; text-transform: uppercase; color: #6b5a62; margin: 18px 0 12px; }
+    h2.sect small { display: block; font-size: 8pt; letter-spacing: .08em; text-transform: none; color: #8a8178; margin-top: 3px; font-weight: normal; }
+    .sheet { max-width: 7.8in; margin: 0 auto; padding: 0 10px 40px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 2.46in; gap: 0.1in; }
+    .card { position: relative; background-size: cover; background-position: center; border-radius: 0.12in; padding: 0.13in;
+      display: flex; align-items: center; justify-content: center; break-inside: avoid; overflow: hidden;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .panel { width: 100%; border-radius: 0.1in; padding: 0.1in 0.1in 0.08in; text-align: center;
+      border: 1px solid #9db58f; box-shadow: inset 0 0 0 3px #cfdfc4; }
+    .panel.gold { border: 1.2px solid #c9a24b; box-shadow: inset 0 0 0 3px #e6cf8a; }
+    .panel.pink { border: 1.4px solid #ff2e93; box-shadow: inset 0 0 0 3px #ff9cc9; }
+    .panel.purple { border: 1.4px solid #7d4fc4; box-shadow: inset 0 0 0 3px #cdb6ef; }
+    .lab { font-size: 5.5pt; letter-spacing: .14em; text-transform: uppercase; font-weight: bold; margin-bottom: 3px; }
+    .gold .lab { color: #a67c1e; } .pink .lab { color: #e0137a; } .purple .lab { color: #6a3db3; }
+    .v { font-size: 7.4pt; line-height: 1.42; margin: 0 0 4px; }
+    .ref { font-size: 6.6pt; font-weight: bold; margin: 0; }
+    .day { font-size: 5pt; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-top: 4px; }
+    .fav { position: absolute; top: 0.06in; right: 0.08in; font-size: 11pt; color: #e0457b; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+    .favs .card { grid-row: span 1; }
+    .break { break-before: page; }
+.mk-hl { background: linear-gradient(transparent 12%, rgba(255, 214, 64, 0.55) 12%, rgba(255, 214, 64, 0.55) 88%, transparent 88%); padding: 0 1px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .mk-u  { text-decoration-skip-ink: none; text-decoration: underline; text-decoration-color: #3b74c4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .mk-uu { text-decoration-skip-ink: none; text-decoration: underline double; text-decoration-color: #7b4bb7; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+    .mk-w  { text-decoration-skip-ink: none; text-decoration: underline wavy; text-decoration-color: #d9483b; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+    .mk-c  { white-space: nowrap; border: 2px solid #e0457b; border-radius: 50%; padding: 0 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .mk-b  { border: 2px solid #8a5cc2; border-radius: 3px; padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .mk-br::before { content: "["; color: #2e9e8f; font-weight: bold; margin-right: 2px; }
+    .mk-br::after  { content: "]"; color: #2e9e8f; font-weight: bold; margin-left: 2px; }
+    .mk-star { color: #f08a24; font-weight: bold; }
+    .mk-c { border-width: 1px; padding: 0 2px; } .mk-b { border-width: 1px; padding: 0 1px; }
+    .mk-u, .mk-uu, .mk-w { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    @media screen and (max-width: 560px) {
+      .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
+      .card { min-height: 230px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .bar, .noprint { display: none !important; }
+      .sheet { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="days.js"></script>
+  <script src="hearts.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const qs = new URLSearchParams(location.search);
+      const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
+      const realToday = isDate(qs.get("date")) ? qs.get("date") : (function () {
+        const d = new Date(), p = (n) => String(n).padStart(2, "0");
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      })();
+      const lastDay = dateForDay(DAYS.length);
+      const root = document.getElementById("root");
+      if (realToday < lastDay) {
+        root.innerHTML = '<div class="wait">Your keepsake will be ready on December 31.<br><br><a href="./">&larr; Back to today&rsquo;s verse</a></div>';
+        return;
+      }
+      const hearts = new Set(loadHearts());
+      const card = (e, i) => {
+        const date = dateForDay(i + 1);
+        const r = renderMarks(e.marked || e.text);
+        const fr = e.frame ? " " + e.frame : "";
+        const lab = e.label ? '<div class="lab">' + e.label + "</div>" : "";
+        const fav = hearts.has(date) ? '<div class="fav">&#9829;</div>' : "";
+        return '<div class="card" style="background-image:url(keepsake/bg/' + e.bg + "),linear-gradient(160deg," + e.fade[0] + "," + e.fade[1] + ')">' + fav +
+          '<div class="panel' + fr + '" style="color:' + e.color + ";background:" + e.panel + '">' + lab +
+          '<p class="v">&ldquo;' + r.html + '&rdquo;</p><p class="ref">' + e.ref + '</p><div class="day">' + prettyDate(date) + "</div></div></div>";
+      };
+      const favIdx = DAYS.map((e, i) => i).filter((i) => hearts.has(dateForDay(i + 1)));
+      let html = '<div class="bar"><h1>Your year of verses</h1>' +
+        "<p>Every verse from 2027" + (favIdx.length ? ", with your " + favIdx.length + " favorite" + (favIdx.length === 1 ? "" : "s") + " first" : "") + ".</p>" +
+        '<button class="btn" onclick="window.print()">Save or print</button>' +
+        '<a class="btn ghost" href="keepsake/wildflowers-daily-2027.pdf" download="Wildflowers Daily 2027.pdf">Plain PDF</a>' +
+        '<p class="how">On iPhone: tap <b>Save or print</b>, then tap the share icon at the top and choose <b>Save to Files</b>.</p></div><div class="sheet">';
+      if (favIdx.length) {
+        html += '<h2 class="sect">My Favorites<small>The verses you saved with &#9829;</small></h2><div class="grid favs">' +
+          favIdx.map((i) => card(DAYS[i], i)).join("") + '</div><h2 class="sect break">Every Day of 2027</h2>';
+      }
+      html += '<div class="grid">' + DAYS.map(card).join("") + "</div></div>";
+      root.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

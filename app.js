@@ -56,7 +56,7 @@ function renderMarks(m) {
   return { html: t, notes };
 }
 
-if (typeof document !== "undefined") {
+if (typeof document !== "undefined" && document.getElementById("stage")) {
   // Test any date by adding ?date=2027-01-03 to the address (and &hour=20 for the greeting)
   const qs = new URLSearchParams(location.search);
   const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || "");
@@ -97,6 +97,7 @@ if (typeof document !== "undefined") {
       verse.textContent = "\u201C" + e.text + "\u201D"; // marks missing or don't match the verse: show it plain
     }
     ref.textContent = "\u2014 " + e.ref + " \u2014";
+    if (result.day === DAYS.length) $("keep").classList.add("show"); // last day: offer the keepsake
     badge.textContent = "Day " + result.day + " of 365";
     document.title = "Wildflowers Daily \u2013 " + e.ref;
 
@@ -109,7 +110,6 @@ if (typeof document !== "undefined") {
       audio.addEventListener("pause", () => { btn.innerHTML = "&#9654; A message from Bear"; });
       audio.addEventListener("ended", () => { btn.innerHTML = "&#9654; Play again"; });
     }
-    // Previous / next buttons: back as far as Day 1, forward only up to today
     const shift = (dateStr, n) => {
       const [y, m, d] = dateStr.split("-").map(Number);
       const t = new Date(Date.UTC(y, m - 1, d + n));
@@ -122,24 +122,46 @@ if (typeof document !== "undefined") {
       const q = p.toString();
       return location.pathname + (q ? "?" + q : "");
     };
+    // Heart: save or unsave the verse being shown
+    const heart = $("heart");
+    const paintHeart = () => {
+      const on = loadHearts().includes(today);
+      heart.classList.toggle("on", on);
+      heart.querySelector(".ic").innerHTML = on ? "&#9829;" : "&#9825;";
+      heart.setAttribute("aria-label", on ? "Unlike this verse" : "Like this verse");
+    };
+    heart.addEventListener("click", () => {
+      const list = loadHearts();
+      const i = list.indexOf(today);
+      if (i >= 0) list.splice(i, 1); else list.push(today);
+      saveHearts(list);
+      heart.classList.remove("pop"); void heart.offsetWidth; heart.classList.add("pop");
+      paintHeart();
+    });
+    paintHeart();
+
+    // Previous / next buttons: back as far as Day 1, forward only up to today
     const prevDay = shift(today, -1), nextDay = shift(today, 1);
     if (prevDay >= START_DATE) {
       $("prev").href = link(prevDay);
-      $("prev").classList.remove("hide");
+      $("prev").classList.remove("off");
     }
     if (nextDay <= realToday) {
-      $("next").href = link(nextDay); $("next").classList.remove("hide");
-      $("backToday").href = link(realToday); $("backToday").classList.remove("hide");
+      $("next").href = link(nextDay); $("next").classList.remove("off");
+
     }
   } else if (result.state === "before") {
+    $("tools").style.display = "none";
     verse.textContent = "Your first verse arrives January 1.";
     ref.textContent = "";
     badge.textContent = "";
   } else {
     verse.textContent = "Today\u2019s verse is on its way. Check back soon.";
+    $("tools").style.display = "none";
+    $("keep").classList.add("show"); // after the year ends, keep the keepsake available
     ref.textContent = "";
     badge.textContent = "";
   }
-} else {
+} else if (typeof module !== "undefined") {
   module.exports = { dayNumber, pickDay, stripMarks, renderMarks, greetingFor };
 }

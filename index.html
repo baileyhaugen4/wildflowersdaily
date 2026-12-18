@@ -136,6 +136,13 @@
       cursor: pointer;
     }
     #voice.show { display: inline-block; }
+    /* Year-end keepsake download */
+    #keep {
+      display: none; margin: 18px auto 4px; padding: 10px 18px;
+      border: 1.5px solid currentColor; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6); color: inherit; text-decoration: none; font-size: 1rem;
+    }
+    #keep.show { display: inline-block; }
     /* Bible marking styles */
     .mk-hl { background: linear-gradient(transparent 12%, rgba(255, 214, 64, 0.55) 12%, rgba(255, 214, 64, 0.55) 88%, transparent 88%); padding: 0 1px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .mk-u  { text-decoration-skip-ink: none; text-decoration: underline; text-decoration-color: #3b74c4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -155,18 +162,40 @@
       color: #d24f86;
       transform: rotate(-2deg);
     }
-    /* Marking guide: small icon in the corner, opens on tap or hover */
-    #panel { position: relative; }
-    #guide { position: absolute; top: 14px; right: 16px; z-index: 5; }
-    #guideBtn {
-      width: 28px; height: 28px; border-radius: 50%;
-      border: 1.5px solid currentColor; background: rgba(255, 255, 255, 0.7);
-      color: inherit; font: italic bold 15px Georgia, serif; line-height: 1;
-      cursor: pointer; opacity: 0.6; padding: 0;
+    /* One toolbar for every action */
+    #tools {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin: 30px 8px -6px; padding-top: 0; border-top: none;
     }
-    #guideBtn:hover, #guide.open #guideBtn { opacity: 1; }
+    .tool {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: none; padding: 0; margin: 0; color: inherit; font: inherit;
+      text-decoration: none; cursor: pointer; opacity: 0.7;
+    }
+    .tool:hover { opacity: 1; }
+    .tool .ic {
+      width: 32px; height: 32px; border-radius: 50%; border: 1.3px solid currentColor;
+      display: flex; align-items: center; justify-content: center; font-size: 0.95rem; line-height: 1;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .tool .ic.ii { font-style: italic; font-weight: bold; font-family: Georgia, serif; }
+    .tool .tl { font-size: 0.58rem; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+    .tool .ic { position: relative; }
+    .tool.off { visibility: hidden; }
+    #heart.on { opacity: 1; color: #e0457b; }
+    #heart.pop .ic { animation: pop 0.35s ease; }
+    @keyframes pop { 50% { transform: scale(1.25); } }
+    #guide { position: absolute; top: 14px; right: 16px; z-index: 5; }
+    #guide .tool { flex: none; opacity: 0.55; }
+    #tools { justify-content: center; gap: 44px; }
+    #tools .tool { flex: none; width: 56px; opacity: 0.35; }
+    #tools .tool:hover, #tools .tool:active { opacity: 0.8; }
+    #tools .ic { border: none; background: none; width: 30px; height: 30px; font-size: 1.05rem; }
+    #tools #heart.on { opacity: 0.9; }
+    #tools.bare .tl { display: none; }
+    #guide.open #guideBtn { opacity: 1; }
     #guideCard {
-      display: none; position: absolute; top: 36px; right: -6px; width: 250px;
+      display: none; position: absolute; top: 40px; right: -6px; width: 260px; z-index: 6;
       padding: 14px 16px; border-radius: 16px; text-align: left;
       background: #fffdfb; color: #3f3a3d; font-size: 0.92rem; line-height: 1.35;
       box-shadow: 0 10px 28px rgba(60, 40, 50, 0.22); border: 1px solid #eadfd8;
@@ -177,17 +206,6 @@
     #guideCard ul { list-style: none; margin: 0; padding: 0; }
     #guideCard li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
     #guideCard li span:last-child { opacity: 0.75; text-align: right; }
-    /* Previous / next day: round arrow buttons */
-    #nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; min-height: 44px; }
-    #nav a { color: inherit; text-decoration: none; }
-    #nav .arrow {
-      width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid currentColor;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; line-height: 1; opacity: 0.55;
-    }
-    #nav .arrow:hover { opacity: 0.9; }
-    #nav .hide { visibility: hidden; }
-    #nav .today { font-size: 0.85rem; letter-spacing: 0.04em; opacity: 0.7; text-decoration: underline; text-underline-offset: 3px; }
     #verse {
       font-size: clamp(1.25rem, 5.2vw, 1.6rem);
       line-height: 1.55;
@@ -211,20 +229,20 @@
   <main id="stage">
     <section id="panel">
       <div id="guide">
-        <button id="guideBtn" type="button" aria-label="Marking guide">i</button>
-        <div id="guideCard" role="note">
-          <h3>How the verses are marked</h3>
-          <ul>
-            <li><span class="mk-hl">Highlight</span><span>a promise</span></li>
-            <li><span class="mk-u">Underline</span><span>the main thought</span></li>
-            <li><span class="mk-uu">Double</span><span>a key truth</span></li>
-            <li><span class="mk-w">Wavy</span><span>a worry or warning</span></li>
-            <li><span class="mk-c">Circle</span><span>a key word</span></li>
-            <li><span class="mk-b">Box</span><span>something to do</span></li>
-            <li><span class="mk-br">Brackets</span><span>thoughts that go together</span></li>
-            <li><span><span class="mk-star">&#10033;</span> Star</span><span>very important</span></li>
-          </ul>
-        </div>
+        <button id="guideBtn" type="button" class="tool" aria-label="Marking guide"><span class="ic ii">i</span></button>
+      <div id="guideCard" role="note">
+        <h3>How the verses are marked</h3>
+        <ul>
+          <li><span class="mk-hl">Highlight</span><span>a promise</span></li>
+          <li><span class="mk-u">Underline</span><span>the main thought</span></li>
+          <li><span class="mk-uu">Double</span><span>a key truth</span></li>
+          <li><span class="mk-w">Wavy</span><span>a worry or warning</span></li>
+          <li><span class="mk-c">Circle</span><span>a key word</span></li>
+          <li><span class="mk-b">Box</span><span>something to do</span></li>
+          <li><span class="mk-br">Brackets</span><span>thoughts that go together</span></li>
+          <li><span><span class="mk-star">&#10033;</span> Star</span><span>very important</span></li>
+        </ul>
+      </div>
       </div>
       <div class="hand" id="greeting"></div>
       <div class="label" id="label"></div>
@@ -234,14 +252,16 @@
       <p id="ref"></p>
       <div id="badge"></div>
       <div class="hand" id="love">Love, Bear</div>
-      <nav id="nav">
-        <a id="prev" href="#" class="arrow hide" aria-label="Previous day">&larr;</a>
-        <a id="backToday" href="#" class="today hide">Back to today</a>
-        <a id="next" href="#" class="arrow hide" aria-label="Next day">&rarr;</a>
-      </nav>
+      <a id="keep" href="keepsake.html">&#8595; Your year keepsake</a>
+      <div id="tools">
+        <a id="prev" href="#" class="tool off" aria-label="Previous day"><span class="ic">&larr;</span></a>
+        <button id="heart" type="button" class="tool" aria-label="Save this verse"><span class="ic">&#9825;</span></button>
+        <a id="next" href="#" class="tool off" aria-label="Next day"><span class="ic">&rarr;</span></a>
+      </div>
     </section>
   </main>
   <script src="days.js"></script>
+  <script src="hearts.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
