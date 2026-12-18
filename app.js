@@ -125,7 +125,6 @@ if (typeof document !== "undefined") {
     const prevDay = shift(today, -1), nextDay = shift(today, 1);
     if (prevDay >= START_DATE) {
       $("prev").href = link(prevDay);
-      $("prev").innerHTML = today === realToday ? "&larr; Yesterday" : "&larr; Previous";
       $("prev").classList.remove("hide");
     }
     if (nextDay <= realToday) {
