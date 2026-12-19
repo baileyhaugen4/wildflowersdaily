@@ -1878,10 +1878,10 @@ const DAYS = [
   },
   // Day 185 - Sun Jul 4
   {
-    text: "It is for freedom that Christ has set us free. Stand firm, then, and do not be encumbered once more by a yoke of slavery.",
-    ref: "Galatians 5:1",
+    text: "So if the Son sets you free, you will be free indeed.",
+    ref: "John 8:36",
     effect: "fireworks",
-    marked: "It is for freedom that Christ has set us free. [[Stand firm]], then, and ~~do not be encumbered once more by a yoke of slavery~~.",
+    marked: "So if ==the Son sets you free==, you will be ++free indeed++.",
     label: "Independence Day",
     frame: "gold",
     bg: "bg_22.jpg",

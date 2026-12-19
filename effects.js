@@ -8,7 +8,7 @@ function startEffect(kind) {
   const css = document.createElement("style");
   css.textContent = `
     #panel { position: relative; z-index: 1; }
-    .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .fx-layer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .fx-top { z-index: 3; }
   `;
   document.head.appendChild(css);
