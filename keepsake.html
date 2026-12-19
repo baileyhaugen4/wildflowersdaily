@@ -36,7 +36,8 @@
     .day { font-size: 5pt; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-top: 4px; }
     .fav { position: absolute; top: 0.06in; right: 0.08in; font-size: 11pt; color: #e0457b; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
     .favs .card { grid-row: span 1; }
-    .bfly { position: absolute; top: 0.02in; left: 0.03in; transform: rotate(-24deg); line-height: 0; filter: drop-shadow(0 0 1.5px #fff); }
+    .panel { position: relative; }
+    .bfly { position: absolute; top: -0.2in; left: -0.07in; transform: rotate(-28deg); line-height: 0; }
     .break { break-before: page; }
 .mk-hl { background: linear-gradient(transparent 12%, rgba(255, 214, 64, 0.55) 12%, rgba(255, 214, 64, 0.55) 88%, transparent 88%); padding: 0 1px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .mk-u  { text-decoration-skip-ink: none; text-decoration: underline; text-decoration-color: #3b74c4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -87,9 +88,9 @@
         const fr = e.frame ? " " + e.frame : "";
         const lab = e.label ? '<div class="lab">' + e.label + "</div>" : "";
         const fav = hearts.has(date) ? '<div class="fav">&#9829;</div>' : "";
-        const bfly = e.butterflies ? '<div class="bfly">' + monarchSVG(40) + "</div>" : "";
-        return '<div class="card" style="background-image:url(keepsake/bg/' + e.bg + "),linear-gradient(160deg," + e.fade[0] + "," + e.fade[1] + ')">' + fav + bfly +
-          '<div class="panel' + fr + '" style="color:' + e.color + ";background:" + e.panel + '">' + lab +
+        const bfly = e.butterflies ? '<div class="bfly">' + monarchSVG(36) + "</div>" : "";
+        return '<div class="card" style="background-image:url(keepsake/bg/' + e.bg + "),linear-gradient(160deg," + e.fade[0] + "," + e.fade[1] + ')">' + fav +
+          '<div class="panel' + fr + '" style="color:' + e.color + ";background:" + e.panel + '">' + bfly + lab +
           '<p class="v">' + (/[\u201C\u201D]/.test(e.text) ? r.html : '&ldquo;' + r.html + '&rdquo;') + '</p><p class="ref">' + e.ref + '</p><div class="day">' + prettyDate(date) + "</div></div></div>";
       };
       const favIdx = DAYS.map((e, i) => i).filter((i) => hearts.has(dateForDay(i + 1)));
