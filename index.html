@@ -56,7 +56,10 @@
       box-shadow: 0 14px 36px rgba(120, 70, 90, 0.18);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity 0.5s ease;
     }
+    #panel.ready { opacity: 1; }
     .label {
       font-size: 0.78rem;
       letter-spacing: 0.2em;
@@ -263,6 +266,7 @@
   <script src="days.js"></script>
   <script src="hearts.js"></script>
   <script src="butterflies.js"></script>
+  <script src="effects.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

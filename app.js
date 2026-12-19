@@ -89,6 +89,7 @@ if (typeof document !== "undefined" && document.getElementById("stage")) {
     panel.classList.toggle("purple", e.frame === "purple");
     $("label").textContent = e.label || "";
     if (e.butterflies && typeof startButterflies === "function") startButterflies();
+    if (e.effect && typeof startEffect === "function") startEffect(e.effect);
 
     if (e.marked && stripMarks(e.marked) === e.text) {
       const r = renderMarks(e.marked);
@@ -164,6 +165,8 @@ if (typeof document !== "undefined" && document.getElementById("stage")) {
     ref.textContent = "";
     badge.textContent = "";
   }
+  // Show the card only once it is filled in, so it never flashes empty
+  requestAnimationFrame(() => $("panel").classList.add("ready"));
 } else if (typeof module !== "undefined") {
   module.exports = { dayNumber, pickDay, stripMarks, renderMarks, greetingFor };
 }

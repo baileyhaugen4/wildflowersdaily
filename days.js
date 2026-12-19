@@ -887,6 +887,7 @@ const DAYS = [
   {
     text: "He is not here; He has risen, just as He said! Come, see the place where He lay.",
     ref: "Matthew 28:6",
+    effect: "sunrise",
     marked: "He is not here; ++He has risen++{*}, just as He said! [[Come, see the place where He lay]].",
     label: "Happy Easter",
     frame: "gold",
@@ -1879,6 +1880,7 @@ const DAYS = [
   {
     text: "It is for freedom that Christ has set us free. Stand firm, then, and do not be encumbered once more by a yoke of slavery.",
     ref: "Galatians 5:1",
+    effect: "fireworks",
     marked: "It is for freedom that Christ has set us free. [[Stand firm]], then, and ~~do not be encumbered once more by a yoke of slavery~~.",
     label: "Independence Day",
     frame: "gold",
@@ -2315,6 +2317,7 @@ const DAYS = [
     voice: "voice/birthday.m4a",
     text: "I praise You, for I am fearfully and wonderfully made.",
     ref: "Psalm 139:14a",
+    effect: "cake",
     marked: "I praise You, for ++I am fearfully and wonderfully made++{*}.",
     label: "Happy Birthday",
     frame: "pink",
